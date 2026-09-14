@@ -68,6 +68,9 @@ export HOMEBREW_API_DOMAIN="https://mirror.nju.edu.cn/homebrew-bottles/api"
 export HOMEBREW_BOTTLE_DOMAIN="https://mirror.nju.edu.cn/homebrew-bottles"
 export HOMEBREW_PIP_INDEX_URL="https://mirror.nju.edu.cn/pypi/web/simple"
 
+#
+export DSH_TELEMETRY_DISABLED=1
+
 # Remove homebrew provided completions
 # From https://stackoverflow.com/a/77774885
 if [[ $commands[brew] ]]
