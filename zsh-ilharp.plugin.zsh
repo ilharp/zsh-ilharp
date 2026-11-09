@@ -68,7 +68,7 @@ export HOMEBREW_API_DOMAIN="https://mirror.nju.edu.cn/homebrew-bottles/api"
 export HOMEBREW_BOTTLE_DOMAIN="https://mirror.nju.edu.cn/homebrew-bottles"
 export HOMEBREW_PIP_INDEX_URL="https://mirror.nju.edu.cn/pypi/web/simple"
 
-#
+# dsh
 export DSH_TELEMETRY_DISABLED=1
 
 # Remove homebrew provided completions
