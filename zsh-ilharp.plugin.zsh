@@ -166,3 +166,9 @@ setopt INC_APPEND_HISTORY
 
 # Init Atuin
 eval "$(atuin init zsh)"
+
+# fnm
+if [[ $commands[fnm] ]]; then
+  source <(fnm completions --shell zsh)
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
