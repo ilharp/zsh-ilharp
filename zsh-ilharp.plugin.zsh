@@ -109,6 +109,7 @@ fi
 
 # ghcup-env
 [ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env"
+[ -f "/c/ghcup/env" ] && . "/c/ghcup/env"
 
 # Common alias
 alias c='clear'
