@@ -143,8 +143,34 @@ alias gl='git fetch && git merge --ff-only'
 alias gp='git push'
 
 alias gco='git checkout'
-alias gcb='git checkout -b'
 alias gcp='git cherry-pick'
+gcb() {
+  if [ "$#" -ne 1 ]; then
+    printf 'usage: gcb <branch name>\n' >&2
+    return 1
+  fi
+
+  local base
+  base=$(git rev-parse --verify --symbolic-full-name '@{u}') || return
+  git switch --no-track -c "$1" &&
+    git config --local "branch.$1.squashbase" "$base"
+}
+
+gbase() {
+  local branch base
+  if branch=$(git symbolic-ref --quiet --short HEAD) &&
+     base=$(git config --local --get "branch.$branch.squashbase") &&
+     [ -n "$base" ]; then
+    printf '%s\n' "$base"
+  else
+    printf '%s\n' 'NO_SQUASH_BASE.'
+    return 1
+  fi
+}
+
+alias grb='git rebase'
+alias grbi='git rebase -i'
+alias grbd='git rebase -i "$(gbase)"'
 
 alias gsu='git submodule update --init --recursive'
 
